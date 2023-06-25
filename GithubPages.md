@@ -24,7 +24,7 @@ CMD jekyll server --force_polling
 
 ```bash
 $ docker build -t github_pages_test_env .
-$ docker run --rm -it github_pages_test_env
+$ docker run --rm -it -p 4000:4000 github_pages_test_env
 ```
 
 # 関連ページ
