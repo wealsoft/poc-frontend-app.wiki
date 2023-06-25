@@ -6,6 +6,8 @@
 
 # 統合テスト
 
+## jekyll
+
 GithubPagesへ公開する前にSeleniumを使用した自動統合テストを実施するためのナレッジ
 - GithubPagesは[jekyllを利用しているよう](https://docs.github.com/ja/pages/setting-up-a-github-pages-site-with-jekyll/testing-your-github-pages-site-locally-with-jekyll)
 - [jekyllは公式のDockerイメージがある](https://hub.docker.com/r/jekyll/jekyll/)ためこれを使用するのが最も低コスト
@@ -26,6 +28,10 @@ CMD jekyll server --force_polling
 $ docker build -t github_pages_test_env .
 $ docker run --rm -it -p 4000:4000 github_pages_test_env
 ```
+
+## Serviceコンテナー
+
+https://docs.github.com/ja/actions/using-containerized-services/about-service-containers
 
 # 関連ページ
 
