@@ -22,6 +22,11 @@ EXPOSE 4000
 CMD jekyll server --force_polling
 ```
 
+```bash
+$ docker build -t github_pages_test_env .
+$ docker run --rm -it github_pages_test_env
+```
+
 # 関連ページ
 
 - https://qiita.com/shifumin/items/8d5d26dfa18d4b62d873
