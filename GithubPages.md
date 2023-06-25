@@ -10,8 +10,13 @@ GithubPagesへ公開する前にSeleniumを使用した自動統合テストを�
 - GithubPagesは[jekyllを利用しているよう](https://docs.github.com/ja/pages/setting-up-a-github-pages-site-with-jekyll/testing-your-github-pages-site-locally-with-jekyll)
 - [jekyllは公式のDockerイメージがある](https://hub.docker.com/r/jekyll/jekyll/)ためこれを使用するのが最も低コスト
  - 2023/6/25現在、[ローカルでコンテナー起動するとwebrickが見つからない](https://tex2e.github.io/blog/ruby/jekyll-cannot-load-webrick)と怒られたため、Dockerfileを自分で書く必要はありそう
-```Dockerfile
 
+```Dockerfile
+FROM jekyll/jekyll@sha256:400b8d1569f118bca8a3a09a25f32803b00a55d1ea241feaf5f904d66ca9c625
+WORKDIR /srv/jekyll
+RUN gem install webrick
+COPY ./out/* .
+CMD ['jekyll' , 'server']
 ```
 
 # 関連ページ
