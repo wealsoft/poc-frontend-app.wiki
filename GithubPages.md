@@ -15,8 +15,17 @@ GithubPagesへ公開する前にSeleniumを使用した自動統合テストを�
 FROM jekyll/jekyll@sha256:400b8d1569f118bca8a3a09a25f32803b00a55d1ea241feaf5f904d66ca9c625
 WORKDIR /srv/jekyll
 RUN gem install webrick
-COPY ./out/* .                 # jekyllでホストするファイルをローカル上からコピーする（今回はSSGでエクスポートしたファイル）
+COPY ./out/* .
 CMD ['jekyll' , 'server']
+
+
+FROM jekyll/minimal:pages
+RUN gem install webrick
+WORKDIR /srv/jekyll
+COPY ./out/. .                 # jekyllでホストするファイルをローカル上からコピーする（今回はSSGでエクスポートしたファイル）
+RUN chown -R jekyll:jekyll .
+EXPOSE 4000
+CMD jekyll server --force_polling
 ```
 
 # 関連ページ
